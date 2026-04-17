@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SmartBake App — Ndabistar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--black:#050507;--gold:#C8A96E;--gold-light:#E8C98A;--cream:#F2EBD9;--dim:#1A1A20;--muted:#6B6B78;--white:#FAFAF8;}
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+    body{background:var(--black);color:var(--white);font-family:'Space Mono',monospace;overflow-x:hidden;}
+    body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");pointer-events:none;z-index:9990;opacity:.4;}
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.5rem 4rem;background:linear-gradient(to bottom,rgba(5,5,7,.97),transparent);backdrop-filter:blur(6px);}
+    .nav-logo{font-family:'Bebas Neue';font-size:1.8rem;letter-spacing:.15em;color:var(--gold);text-decoration:none;}
+    .back-btn{display:flex;align-items:center;gap:.8rem;text-decoration:none;color:var(--muted);font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;transition:color .3s;}
+    .back-btn:hover{color:var(--gold);}
+    .back-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;}
+    .project-hero{min-height:70vh;display:flex;flex-direction:column;justify-content:flex-end;padding:8rem 4rem 4rem;position:relative;overflow:hidden;background:linear-gradient(135deg,#1a0a05,#2d1505,#3d1a08);}
+    .hero-icon{position:absolute;right:8%;top:50%;transform:translateY(-50%);width:280px;height:280px;opacity:.15;}
+    .hero-icon img{width:100%;height:100%;object-fit:contain;}
+    .hero-gradient{position:absolute;inset:0;background:linear-gradient(to top,var(--black) 0%,transparent 60%);}
+    .project-index{font-size:.6rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;position:relative;z-index:1;}
+    .project-title{font-family:'Bebas Neue';font-size:clamp(4rem,10vw,9rem);line-height:.9;letter-spacing:.02em;position:relative;z-index:1;opacity:0;animation:fadeUp .8s .2s forwards;}
+    .project-title span{color:var(--gold);}
+    .project-tagline{font-family:'Syne';font-size:clamp(1rem,2vw,1.3rem);color:var(--muted);margin-top:1.2rem;position:relative;z-index:1;opacity:0;animation:fadeUp .8s .4s forwards;}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
+    .meta-row{display:flex;flex-wrap:wrap;border-top:1px solid rgba(200,169,110,.15);border-bottom:1px solid rgba(200,169,110,.15);background:var(--dim);}
+    .meta-item{flex:1;min-width:150px;padding:2rem;border-right:1px solid rgba(200,169,110,.1);}
+    .meta-item:last-child{border-right:none;}
+    .meta-label{font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem;}
+    .meta-value{font-family:'Syne';font-weight:700;font-size:.9rem;color:var(--cream);}
+    .project-body{max-width:1200px;margin:0 auto;padding:6rem 4rem;}
+    .project-body h2{font-family:'Bebas Neue';font-size:clamp(2.5rem,5vw,4rem);letter-spacing:.05em;margin-bottom:1.5rem;}
+    .project-body p{color:var(--muted);line-height:1.9;font-size:.85rem;margin-bottom:1.5rem;max-width:680px;}
+    .project-body p strong{color:var(--cream);}
+    .divider{width:100%;height:1px;background:rgba(200,169,110,.12);margin:4rem 0;}
+    .app-showcase{display:grid;grid-template-columns:200px 1fr;gap:4rem;align-items:center;background:linear-gradient(135deg,#1a0a05,#2d1505);padding:4rem;margin:2rem 0;}
+    .app-icon-wrap{display:flex;flex-direction:column;align-items:center;gap:1.5rem;}
+    .app-icon-wrap img{width:160px;height:160px;border-radius:32px;box-shadow:0 20px 60px rgba(200,169,110,.2);}
+    .app-icon-label{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);}
+    .app-details h3{font-family:'Bebas Neue';font-size:2.5rem;letter-spacing:.05em;color:var(--cream);margin-bottom:1rem;}
+    .app-details p{color:var(--muted);font-size:.82rem;line-height:1.9;}
+    .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;background:rgba(200,169,110,.08);margin-top:2rem;}
+    .feature-item{background:var(--dim);padding:2rem;}
+    .feature-icon{font-size:1.5rem;margin-bottom:1rem;}
+    .feature-title{font-family:'Syne';font-weight:800;font-size:.9rem;color:var(--cream);margin-bottom:.5rem;}
+    .feature-desc{font-size:.75rem;color:var(--muted);line-height:1.7;}
+    .status-badge{display:inline-flex;align-items:center;gap:.6rem;background:rgba(200,169,110,.1);border:1px solid rgba(200,169,110,.3);padding:.6rem 1.2rem;margin-bottom:2rem;}
+    .status-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:pulse 2s infinite;}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+    .status-text{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);}
+    .tags{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem;}
+    .tag{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;border:1px solid rgba(200,169,110,.3);padding:.6rem 1.2rem;color:var(--cream);transition:all .3s;}
+    .tag:hover{background:var(--gold);color:var(--black);border-color:var(--gold);}
+    .project-nav{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(200,169,110,.12);}
+    .proj-nav-item{padding:3rem 4rem;text-decoration:none;display:flex;flex-direction:column;gap:.6rem;transition:background .3s;border-right:1px solid rgba(200,169,110,.12);}
+    .proj-nav-item:last-child{border-right:none;align-items:flex-end;}
+    .proj-nav-item:hover{background:rgba(200,169,110,.04);}
+    .proj-nav-label{font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);}
+    .proj-nav-title{font-family:'Bebas Neue';font-size:1.8rem;letter-spacing:.05em;color:var(--white);transition:color .3s;}
+    .proj-nav-item:hover .proj-nav-title{color:var(--gold);}
+    footer{border-top:1px solid rgba(200,169,110,.1);padding:2rem 4rem;display:flex;justify-content:space-between;background:var(--dim);}
+    footer p{font-size:.6rem;letter-spacing:.2em;color:var(--muted);}footer span{color:var(--gold);}
+    .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s;}.reveal.visible{opacity:1;transform:none;}
+    @media(max-width:768px){nav{padding:1.2rem 1.5rem;}.project-hero{padding:7rem 1.5rem 3rem;}.project-body{padding:4rem 1.5rem;}.meta-row{flex-direction:column;}.meta-item{border-right:none;border-bottom:1px solid rgba(200,169,110,.1);padding:1.2rem 1.5rem;}.app-showcase{grid-template-columns:1fr;gap:2rem;padding:2rem;}.features-grid{grid-template-columns:1fr;}.project-nav{grid-template-columns:1fr;}.proj-nav-item{padding:2rem 1.5rem;border-right:none;border-bottom:1px solid rgba(200,169,110,.1);}.proj-nav-item:last-child{align-items:flex-start;}footer{flex-direction:column;gap:.5rem;padding:1.5rem;}}
+  </style>
+</head>
+<body>
+  <nav><a href="../index.html" class="nav-logo">Ndabistar</a><a href="../index.html#portfolio" class="back-btn"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>Back to Portfolio</a></nav>
+
+  <div class="project-hero">
+    <div class="hero-icon"><img src="https://raw.githubusercontent.com/mekablown26-commits/graphic-design-portfolio/main/ic_launcher.png" alt="SmartBake Icon" onerror="this.style.display='none'"></div>
+    <div class="hero-gradient"></div>
+    <p class="project-index">10 / 10 — Mobile Application</p>
+    <h1 class="project-title">Smart<span>Bake</span></h1>
+    <p class="project-tagline">Bakery order management system — designed, proposed & built by Ian Ndabi Njoroge</p>
+  </div>
+
+  <div class="meta-row">
+    <div class="meta-item"><div class="meta-label">Category</div><div class="meta-value">Mobile & Web App</div></div>
+    <div class="meta-item"><div class="meta-label">Platform</div><div class="meta-value">iOS, Android & Web</div></div>
+    <div class="meta-item"><div class="meta-label">Institution</div><div class="meta-value">KCA University</div></div>
+    <div class="meta-item"><div class="meta-label">Status</div><div class="meta-value">In Development</div></div>
+  </div>
+
+  <div class="project-body">
+    <div class="reveal">
+      <div class="status-badge"><div class="status-dot"></div><span class="status-text">Currently in Development</span></div>
+      <h2>The Problem</h2>
+      <p>Bakeries run on chaos — manual order books, lost customer details, untracked payments, and zero business insights. SmartBake is my solution to <strong>digitize and streamline every aspect of bakery operations</strong>, built from the ground up at KCA University.</p>
+      <p>From the customer placing an order on their phone to the baker managing the day's queue — SmartBake handles the entire workflow with <strong>real-time updates, payment tracking, and analytics</strong> that help bakery owners make smarter decisions.</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="app-showcase reveal">
+      <div class="app-icon-wrap">
+        <img src="https://raw.githubusercontent.com/mekablown26-commits/graphic-design-portfolio/main/ic_launcher.png" alt="SmartBake App Icon" onerror="this.style.background='linear-gradient(135deg,#2d1505,#1a0a05)';this.style.display='block'">
+        <span class="app-icon-label">App Icon</span>
+      </div>
+      <div class="app-details">
+        <h3>SmartBake — Bakery Order Management</h3>
+        <p>A shopping cart with a chef's hat and a checkmark — the icon communicates order, food, and completion at a glance. Bold orange energy that signals speed and warmth. Exactly the vibe of a modern bakery.</p>
+        <p style="margin-top:1rem;">The proposal covers the complete system architecture — from customer-facing mobile app to staff management dashboard, payment integration (M-Pesa, Stripe, PayPal), and business analytics.</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="reveal">
+      <h2>Core Features</h2>
+    </div>
+    <div class="features-grid reveal">
+      <div class="feature-item">
+        <div class="feature-icon">📋</div>
+        <div class="feature-title">Automated Order Processing</div>
+        <div class="feature-desc">Customers place orders via mobile or web — staff see them instantly on the dashboard with real-time updates.</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">👥</div>
+        <div class="feature-title">Customer Management</div>
+        <div class="feature-desc">Full customer database with purchase history, preferences, and personalized service capabilities.</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">💳</div>
+        <div class="feature-title">Payment Tracking</div>
+        <div class="feature-desc">M-Pesa, Stripe, and PayPal integration. Every payment tracked, reconciled, and reported automatically.</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">📊</div>
+        <div class="feature-title">Business Analytics</div>
+        <div class="feature-desc">Real-time insights on best-selling items, peak hours, revenue trends, and inventory levels.</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🔔</div>
+        <div class="feature-title">Smart Notifications</div>
+        <div class="feature-desc">Order confirmations, ready alerts, and payment reminders sent automatically to customers.</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">☁️</div>
+        <div class="feature-title">Cloud-Based</div>
+        <div class="feature-desc">All data synced in real-time across devices. 99.9% uptime — the bakery never goes offline.</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="reveal">
+      <h2>Technical Stack</h2>
+      <p>Built on a modern web and mobile stack — designed to be fast, scalable, and easy for bakery staff to learn and use from day one.</p>
+      <div class="tags">
+        <span class="tag">React.js</span><span class="tag">React Native</span>
+        <span class="tag">Node.js</span><span class="tag">Express.js</span>
+        <span class="tag">MongoDB</span><span class="tag">Redis</span>
+        <span class="tag">M-Pesa API</span><span class="tag">Stripe</span>
+        <span class="tag">Firebase Auth</span><span class="tag">AWS/Azure</span>
+        <span class="tag">Tailwind CSS</span><span class="tag">Google Analytics</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="project-nav">
+    <a href="eternity-app.html" class="proj-nav-item"><span class="proj-nav-label">← Previous Project</span><span class="proj-nav-title">Eternity App</span></a>
+    <a href="mock-and-proper.html" class="proj-nav-item"><span class="proj-nav-label">Back to Start →</span><span class="proj-nav-title">Mock & Proper</span></a>
+  </div>
+  <footer><p>© 2025 <span>Ian Ndabi Njoroge</span> · Ndabistar</p><p>SmartBake · Mobile App Development</p></footer>
+  <script>
+    const io=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('visible'),i*100);});},{threshold:.1});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  </script>
+</body>
+</html>

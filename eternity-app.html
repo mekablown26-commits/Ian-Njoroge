@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Eternity App — Ndabistar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--black:#050507;--gold:#C8A96E;--gold-light:#E8C98A;--cream:#F2EBD9;--dim:#1A1A20;--muted:#6B6B78;--white:#FAFAF8;}
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+    body{background:var(--black);color:var(--white);font-family:'Space Mono',monospace;overflow-x:hidden;}
+    body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");pointer-events:none;z-index:9990;opacity:.4;}
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.5rem 4rem;background:linear-gradient(to bottom,rgba(5,5,7,.97),transparent);backdrop-filter:blur(6px);}
+    .nav-logo{font-family:'Bebas Neue';font-size:1.8rem;letter-spacing:.15em;color:var(--gold);text-decoration:none;}
+    .back-btn{display:flex;align-items:center;gap:.8rem;text-decoration:none;color:var(--muted);font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;transition:color .3s;}
+    .back-btn:hover{color:var(--gold);}
+    .back-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;}
+    .project-hero{min-height:70vh;display:flex;flex-direction:column;justify-content:flex-end;padding:8rem 4rem 4rem;position:relative;overflow:hidden;background:linear-gradient(135deg,#1a0820,#2d0535,#0d0510);}
+    .hero-icon{position:absolute;right:8%;top:50%;transform:translateY(-50%);width:280px;height:280px;opacity:.15;}
+    .hero-icon img{width:100%;height:100%;object-fit:contain;}
+    .hero-gradient{position:absolute;inset:0;background:linear-gradient(to top,var(--black) 0%,transparent 60%);}
+    .project-index{font-size:.6rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;position:relative;z-index:1;}
+    .project-title{font-family:'Bebas Neue';font-size:clamp(4rem,10vw,9rem);line-height:.9;letter-spacing:.02em;position:relative;z-index:1;opacity:0;animation:fadeUp .8s .2s forwards;}
+    .project-title span{color:var(--gold);}
+    .project-tagline{font-family:'Syne';font-size:clamp(1rem,2vw,1.3rem);color:var(--muted);margin-top:1.2rem;position:relative;z-index:1;opacity:0;animation:fadeUp .8s .4s forwards;}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
+    .meta-row{display:flex;flex-wrap:wrap;border-top:1px solid rgba(200,169,110,.15);border-bottom:1px solid rgba(200,169,110,.15);background:var(--dim);}
+    .meta-item{flex:1;min-width:150px;padding:2rem;border-right:1px solid rgba(200,169,110,.1);}
+    .meta-item:last-child{border-right:none;}
+    .meta-label{font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem;}
+    .meta-value{font-family:'Syne';font-weight:700;font-size:.9rem;color:var(--cream);}
+    .project-body{max-width:1200px;margin:0 auto;padding:6rem 4rem;}
+    .project-body h2{font-family:'Bebas Neue';font-size:clamp(2.5rem,5vw,4rem);letter-spacing:.05em;margin-bottom:1.5rem;}
+    .project-body p{color:var(--muted);line-height:1.9;font-size:.85rem;margin-bottom:1.5rem;max-width:680px;}
+    .project-body p strong{color:var(--cream);}
+    .divider{width:100%;height:1px;background:rgba(200,169,110,.12);margin:4rem 0;}
+    /* App icon display */
+    .app-showcase{display:grid;grid-template-columns:200px 1fr;gap:4rem;align-items:center;background:linear-gradient(135deg,#1a0820,#0d0510);padding:4rem;margin:2rem 0;}
+    .app-icon-wrap{display:flex;flex-direction:column;align-items:center;gap:1.5rem;}
+    .app-icon-wrap img{width:160px;height:160px;border-radius:32px;box-shadow:0 20px 60px rgba(200,169,110,.2);}
+    .app-icon-label{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);}
+    .app-details h3{font-family:'Bebas Neue';font-size:2.5rem;letter-spacing:.05em;color:var(--cream);margin-bottom:1rem;}
+    .app-details p{color:var(--muted);font-size:.82rem;line-height:1.9;}
+    /* Features grid */
+    .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;background:rgba(200,169,110,.08);margin-top:2rem;}
+    .feature-item{background:var(--dim);padding:2rem;}
+    .feature-icon{font-size:1.5rem;margin-bottom:1rem;}
+    .feature-title{font-family:'Syne';font-weight:800;font-size:.9rem;color:var(--cream);margin-bottom:.5rem;}
+    .feature-desc{font-size:.75rem;color:var(--muted);line-height:1.7;}
+    /* Status badge */
+    .status-badge{display:inline-flex;align-items:center;gap:.6rem;background:rgba(200,169,110,.1);border:1px solid rgba(200,169,110,.3);padding:.6rem 1.2rem;margin-bottom:2rem;}
+    .status-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:pulse 2s infinite;}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+    .status-text{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);}
+    .tags{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem;}
+    .tag{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;border:1px solid rgba(200,169,110,.3);padding:.6rem 1.2rem;color:var(--cream);transition:all .3s;}
+    .tag:hover{background:var(--gold);color:var(--black);border-color:var(--gold);}
+    .project-nav{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(200,169,110,.12);}
+    .proj-nav-item{padding:3rem 4rem;text-decoration:none;display:flex;flex-direction:column;gap:.6rem;transition:background .3s;border-right:1px solid rgba(200,169,110,.12);}
+    .proj-nav-item:last-child{border-right:none;align-items:flex-end;}
+    .proj-nav-item:hover{background:rgba(200,169,110,.04);}
+    .proj-nav-label{font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);}
+    .proj-nav-title{font-family:'Bebas Neue';font-size:1.8rem;letter-spacing:.05em;color:var(--white);transition:color .3s;}
+    .proj-nav-item:hover .proj-nav-title{color:var(--gold);}
+    footer{border-top:1px solid rgba(200,169,110,.1);padding:2rem 4rem;display:flex;justify-content:space-between;background:var(--dim);}
+    footer p{font-size:.6rem;letter-spacing:.2em;color:var(--muted);}footer span{color:var(--gold);}
+    .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s;}.reveal.visible{opacity:1;transform:none;}
+    @media(max-width:768px){nav{padding:1.2rem 1.5rem;}.project-hero{padding:7rem 1.5rem 3rem;}.project-body{padding:4rem 1.5rem;}.meta-row{flex-direction:column;}.meta-item{border-right:none;border-bottom:1px solid rgba(200,169,110,.1);padding:1.2rem 1.5rem;}.app-showcase{grid-template-columns:1fr;gap:2rem;padding:2rem;}.features-grid{grid-template-columns:1fr;}.project-nav{grid-template-columns:1fr;}.proj-nav-item{padding:2rem 1.5rem;border-right:none;border-bottom:1px solid rgba(200,169,110,.1);}.proj-nav-item:last-child{align-items:flex-start;}footer{flex-direction:column;gap:.5rem;padding:1.5rem;}}
+  </style>
+</head>
+<body>
+  <nav><a href="../index.html" class="nav-logo">Ndabistar</a><a href="../index.html#portfolio" class="back-btn"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>Back to Portfolio</a></nav>
+
+  <div class="project-hero">
+    <div class="hero-icon"><img src="https://raw.githubusercontent.com/mekablown26-commits/graphic-design-portfolio/main/ic_launcher.png" alt="Eternity App Icon" onerror="this.style.display='none'"></div>
+    <div class="hero-gradient"></div>
+    <p class="project-index">09 / 10 — Mobile Application</p>
+    <h1 class="project-title">Eternity <span>App</span></h1>
+    <p class="project-tagline">Couples bonding application — designed, proposed & built by Ian Ndabi Njoroge</p>
+  </div>
+
+  <div class="meta-row">
+    <div class="meta-item"><div class="meta-label">Category</div><div class="meta-value">Mobile App</div></div>
+    <div class="meta-item"><div class="meta-label">Platform</div><div class="meta-value">iOS & Android</div></div>
+    <div class="meta-item"><div class="meta-label">Institution</div><div class="meta-value">KCA University</div></div>
+    <div class="meta-item"><div class="meta-label">Status</div><div class="meta-value">In Development</div></div>
+  </div>
+
+  <div class="project-body">
+    <div class="reveal">
+      <div class="status-badge"><div class="status-dot"></div><span class="status-text">Currently in Development</span></div>
+      <h2>The Vision</h2>
+      <p>Eternity is a <strong>couples bonding application</strong> I personally designed, proposed and am developing at KCA University as part of my Diploma in Information Technology. It addresses a real gap — couples, especially long-distance ones, lack a dedicated platform built specifically around their relationship needs.</p>
+      <p>The app goes beyond simple messaging. It combines <strong>shared calendars, photo albums, virtual dates, relationship milestones, daily connection prompts</strong>, and privacy-first communication — all in one place.</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="app-showcase reveal">
+      <div class="app-icon-wrap">
+        <img src="https://raw.githubusercontent.com/mekablown26-commits/graphic-design-portfolio/main/ic_launcher.png" alt="Eternity App Icon" onerror="this.style.background='linear-gradient(135deg,#2d0535,#1a0820)';this.style.display='block'">
+        <span class="app-icon-label">App Icon</span>
+      </div>
+      <div class="app-details">
+        <h3>Eternity — Couples Bonding Platform</h3>
+        <p>Designed with a romantic yet refined aesthetic — deep purples, warm glows, and an infinity heart motif that represents the timeless nature of love. The icon communicates instantly what the app is about before a single word is read.</p>
+        <p style="margin-top:1rem;">The full proposal documents the complete system — from functional requirements and technical stack to budget, methodology, and a 6-month development roadmap.</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="reveal">
+      <h2>Core Features</h2>
+    </div>
+    <div class="features-grid reveal">
+      <div class="feature-item">
+        <div class="feature-icon">💬</div>
+        <div class="feature-title">Private Communication Hub</div>
+        <div class="feature-desc">Secure messaging, voice notes, and video calls in one dedicated space — end-to-end encrypted.</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">📸</div>
+        <div class="feature-title">Shared Experiences</div>
+        <div class="feature-desc">Photo albums, playlists, and memory timelines exclusive to the couple. Your world, private.</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">📅</div>
+        <div class="feature-title">Synchronized Lives</div>
+        <div class="feature-desc">Shared calendar, countdowns to reunions, and time zone awareness so distance feels smaller.</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🎯</div>
+        <div class="feature-title">Daily Connection Prompts</div>
+        <div class="feature-desc">AI-driven conversation starters and couple challenges based on relationship stage.</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🎬</div>
+        <div class="feature-title">Virtual Togetherness</div>
+        <div class="feature-desc">Watch parties and virtual dates — be together even when you're apart.</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🔒</div>
+        <div class="feature-title">Privacy First</div>
+        <div class="feature-desc">No social media integration. No third-party data sharing. Just the two of you.</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="reveal">
+      <h2>Technical Stack</h2>
+      <p>Built with a modern, scalable architecture designed to support thousands of concurrent users while keeping latency under 500ms for real-time features.</p>
+      <div class="tags">
+        <span class="tag">React Native</span><span class="tag">TypeScript</span>
+        <span class="tag">Node.js</span><span class="tag">PostgreSQL</span>
+        <span class="tag">Socket.io</span><span class="tag">AWS S3</span>
+        <span class="tag">Firebase FCM</span><span class="tag">End-to-End Encryption</span>
+        <span class="tag">Redux</span><span class="tag">Express.js</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="project-nav">
+    <a href="law-firm-animation.html" class="proj-nav-item"><span class="proj-nav-label">← Previous Project</span><span class="proj-nav-title">Law Firm Animation</span></a>
+    <a href="smartbake-app.html" class="proj-nav-item"><span class="proj-nav-label">Next Project →</span><span class="proj-nav-title">SmartBake App</span></a>
+  </div>
+  <footer><p>© 2025 <span>Ian Ndabi Njoroge</span> · Ndabistar</p><p>Eternity · Mobile App Development</p></footer>
+  <script>
+    const io=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('visible'),i*100);});},{threshold:.1});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  </script>
+</body>
+</html>
